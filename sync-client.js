@@ -2,8 +2,8 @@
   'use strict';
 
   const TEST_LOCAL_SERVER = 'http://127.0.0.1:8789';
-  const TEST_PHONE_SERVER = 'https://randys.tail96598f.ts.net/sk-test-api';
-  const isTestHost = globalThis.location?.hostname === 'randys.tail96598f.ts.net';
+  const TEST_PHONE_SERVER = 'https://svw-production-01.tail96598f.ts.net/sk-test-api';
+  const isTestHost = globalThis.location?.hostname === 'svw-production-01.tail96598f.ts.net';
   const isLocalTestHost = ['127.0.0.1', 'localhost'].includes(globalThis.location?.hostname) && globalThis.location?.port === '8790';
   const STORAGE_KEY = isTestHost || isLocalTestHost ? 'serenityKitchen.sync.dev.v1' : 'serenityKitchen.sync.v1';
   const COLLECTIONS = ['shopping-list', 'pantry', 'recipes', 'meal-plans'];
