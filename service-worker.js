@@ -1,8 +1,8 @@
-const CACHE_NAME = 'serenity-kitchen-v0.23.3';
+const CACHE_NAME = 'serenity-kitchen-v0.23.4';
 const OCR_CACHE_NAME = 'kitchen-companion-ocr-tesseract-7.0.0-best-int';
 const APP_SHELL = [
-  './', './index.html', './password-ui.js?v=0.23.3', './styles.css?v=0.23.3', './kitchen-engine.js?v=0.23.3', './recipe-scaling.js?v=0.23.3', './durable-storage.js?v=0.23.3', './profile-storage.js?v=0.23.3', './meal-planner.js?v=0.23.3', './shared-model.js?v=0.23.3', './item-sync.js?v=0.23.3', './sync-client.js?v=0.23.3', './app.js?v=0.23.3',
-  './url-recipe-import.js?v=0.23.3', './ocr-service.js?v=0.23.3', './alarm-bell.wav?v=0.23.3', './app.webmanifest?v=0.23.3', './icon-180.png?v=0.23.3', './icon-192.png?v=0.23.3', './icon-512.png?v=0.23.3', './serenity-kitchen-icon-1024.png?v=0.23.3', './serenity-kitchen-home.jpeg?v=0.23.3', './sk-watermark.png?v=0.23.3'
+  './', './index.html', './password-ui.js?v=0.23.4', './styles.css?v=0.23.4', './kitchen-engine.js?v=0.23.4', './recipe-scaling.js?v=0.23.4', './durable-storage.js?v=0.23.4', './profile-storage.js?v=0.23.4', './meal-planner.js?v=0.23.4', './shared-model.js?v=0.23.4', './item-sync.js?v=0.23.4', './sync-client.js?v=0.23.4', './app.js?v=0.23.4',
+  './url-recipe-import.js?v=0.23.4', './ocr-service.js?v=0.23.4', './alarm-bell.wav?v=0.23.4', './app.webmanifest?v=0.23.4', './icon-180.png?v=0.23.4', './icon-192.png?v=0.23.4', './icon-512.png?v=0.23.4', './serenity-kitchen-icon-1024.png?v=0.23.4', './serenity-kitchen-home.jpeg?v=0.23.4', './sk-watermark.png?v=0.23.4'
 ];
 const OCR_ASSETS = [
   './Vendor/tesseract-7.0.0/tesseract.min.js',

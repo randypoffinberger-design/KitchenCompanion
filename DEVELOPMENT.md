@@ -1,10 +1,10 @@
 # Serenity Kitchen Development Journal
 
 ## Current version
-0.21.46
+0.23.4
 
 ## Current task
-Server-first URL importer following the v0.21.45 baseline. Run `npm ci` and `npm run check` before publishing. Deploy the separately prepared server v0.1.6 update first. Current checks cover the release baseline, sync races, navigation, guided cooking, HTML recipe formats and importer routing. Real-device installed-app upgrades and authenticated cloud import verification remain release checks.
+Automatic household sync follow-up. SK syncs when the app opens, resumes, or reconnects, polls every five seconds while visible, and pulls once more after uploads to catch concurrent household changes. The first-time connection panel now respects its hidden state after setup.
 
 ## Completed
 - Rolling automatic local safety checkpoints (maximum five).
