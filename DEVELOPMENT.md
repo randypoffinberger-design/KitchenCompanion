@@ -1,7 +1,7 @@
 # Serenity Kitchen Development Journal
 
 ## Current version
-0.23.4
+0.23.5
 
 ## Current task
 Automatic household sync follow-up. SK syncs when the app opens, resumes, or reconnects, polls every five seconds while visible, and pulls once more after uploads to catch concurrent household changes. The first-time connection panel now respects its hidden state after setup.
