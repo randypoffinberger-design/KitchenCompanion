@@ -1,9 +1,13 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'serenityKitchen.sync.v1';
+  const TEST_LOCAL_SERVER = 'http://127.0.0.1:8789';
+  const TEST_PHONE_SERVER = 'https://svw-production-01.tail96598f.ts.net/sk-test-api';
+  const isTestHost = globalThis.location?.hostname === 'svw-production-01.tail96598f.ts.net';
+  const isLocalTestHost = ['127.0.0.1', 'localhost'].includes(globalThis.location?.hostname) && globalThis.location?.port === '8790';
+  const STORAGE_KEY = isTestHost || isLocalTestHost ? 'serenityKitchen.sync.dev.v1' : 'serenityKitchen.sync.v1';
   const COLLECTIONS = ['shopping-list', 'pantry', 'recipes', 'meal-plans'];
-  const DEFAULT_SERVER = 'https://api.serenityvalleyworks.com/sk';
+  const DEFAULT_SERVER = isTestHost ? TEST_PHONE_SERVER : isLocalTestHost ? TEST_LOCAL_SERVER : 'https://api.serenityvalleyworks.com/sk';
   const LEGACY_SERVERS = new Set(['https://pj.tail96598f.ts.net', 'https://randys.tail96598f.ts.net']);
 
   const clone = value => JSON.parse(JSON.stringify(value));
@@ -156,6 +160,12 @@
       this.sessionEpoch = 0;
       this.recipeSync = new RecipeSync(this);
       this.itemSync = options.itemSync ? new window.SKItemSync(this) : null;
+      this.resumeSync = () => {
+        if (typeof document !== 'undefined' && document.hidden) return;
+        if (this.isReady()) this.syncNow(this.localSnapshotProvider).catch(error => this.fail(error));
+      };
+      if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('online', this.resumeSync);
+      if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', this.resumeSync);
       if (this.config.user?.id && this.config.profileId) {
         this.config.profileAccounts[this.bindingKey(this.config.profileId)] ||= this.config.user.id;
       }
@@ -539,7 +549,7 @@
       this.localSnapshotProvider = localSnapshotProvider || this.localSnapshotProvider;
       if (!this.isReady()) return;
       const run = () => { if(typeof document!=='undefined' && document.hidden)return; return this.syncNow(this.localSnapshotProvider).catch(error => this.fail(error)); };
-      this.timer = setInterval(run, 30000); run();
+      this.timer = setInterval(run, 5000); run();
     }
 
     stop() { clearInterval(this.timer); clearTimeout(this.pushTimer); this.timer = null; this.pushTimer = null; }

@@ -122,16 +122,20 @@
    if (generation !== c.changeGeneration) return false;
    this.data.observed=copy(visible);this.save();await c.beforeSync();
   }
+  async pull(route,cursor,context,d){
+   let page;
+   do{
+    page=await this.client.request(`${route}?since=${cursor}`,{method:'GET'});this.client.assertContext(context);
+    for(const event of page.events||[]){const key=this.model().identifier([event.collection,event.id]);d.remote[key]=event;}
+    const next=Number(page.cursor||cursor);if(page.hasMore&&next<=cursor)throw new Error('Item history did not advance.');cursor=next;
+   }while(page.hasMore);
+   return cursor;
+  }
   async sync(provider){
    const c=this.client,context=c.context(),generation=c.changeGeneration;
    this.stage(provider());await c.beforeSync();c.assertContext(context);
    const d=this.data,route=`/api/v1/households/${encodeURIComponent(c.config.activeHouseholdId)}/item-sync`;
-   let page,cursor=d.cursor;
-   do{
-    page=await c.request(`${route}?since=${cursor}`,{method:'GET'});c.assertContext(context);
-    for(const event of page.events||[]){const key=this.model().identifier([event.collection,event.id]);d.remote[key]=event;}
-    const next=Number(page.cursor||cursor);if(page.hasMore&&next<=cursor)throw new Error('Item history did not advance.');cursor=next;
-   }while(page.hasMore);
+   let cursor=await this.pull(route,d.cursor,context,d);
    if(generation!==c.changeGeneration){this.save();return false;}
    if(!d.inflight?.length)this.reconcile();
    while(Object.keys(d.pending).length||d.inflight?.length){
@@ -169,6 +173,11 @@
     d.inflight=null;this.reconcile();this.save();await c.beforeSync();
     if(generation!==c.changeGeneration)return false;
    }
+   // Pull once more after uploads so changes written by another household
+   // member during this sync are included before the local snapshot is applied.
+   cursor=await this.pull(route,cursor,context,d);
+   if(generation!==c.changeGeneration){this.save();return false;}
+   if(!d.inflight?.length)this.reconcile();
    if(generation!==c.changeGeneration)return false;
    if (await this.apply(provider,context) === false) return false;
    // Only consume downloaded history after the profile and observed state save.
